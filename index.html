@@ -1,0 +1,2183 @@
+<html lang="" data-dpr="1" style="font-size: 43px">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全国硕士研究生招生考试部分考生初试成绩查询系统</title>
+
+    <style>
+        .page-container {
+            width: 100vw !important;
+            height: 100vh !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            z-index: 10 !important;
+            overflow-y: auto !important;
+        }
+        
+        #app1 {
+            display: block !important;
+            z-index: 20 !important;
+        }
+        
+        #app2 {
+            display: none !important;
+            z-index: 9 !important;
+        }
+        
+        body {
+            font-size: 12px;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
+        
+        .tip {
+            color: red;
+            font-size: 11px;
+            margin: 5px 0;
+            padding-left: 10px;
+            display: none;
+        }
+
+        /* ========== 水印样式（保留原有，无修改） ========== */
+        #watermarkContainer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* 不遮挡点击事件 */
+            z-index: 1; /* 低于成绩内容，不遮挡文字 */
+            overflow: hidden;
+        }
+        .watermark-item {
+            position: absolute;
+            font-size: 18px;
+            color: #d0d0d0; /* 浅灰色，匹配研招网风格 */
+            opacity: 0.6; /* 透明度，不刺眼 */
+            transform: rotate(-15deg); /* 旋转角度，和参考一致 */
+            -webkit-transform: rotate(-15deg);
+            white-space: nowrap;
+            user-select: none; /* 禁止选中 */
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <noscript><strong>We're sorry but my-first-app doesn't work
+            properly without JavaScript enabled. Please enable it to continue.</strong></noscript>
+    <div id="app1" data-v-app="" class="page-container">
+        <div data-v-404148f6="">
+            <link rel="dns-prefetch" href="https://axvert.chsi.com.cn" data-v-404148f6="">
+            <link rel="dns-prefetch" href="https://t1.chei.com.cn" data-v-404148f6="">
+            <link rel="dns-prefetch" href="https://t2.chei.com.cn" data-v-404148f6="">
+            <link rel="dns-prefetch" href="https://t3.chei.com.cn" data-v-404148f6="">
+            <link rel="dns-prefetch" href="https://t4.chei.com.cn" data-v-404148f6="">
+            <link rel="dns-prefetch" href="https://www.google-analytics.com" data-v-404148f6="">
+            <link rel="shortcut icon" type="image/x-icon" href="https://t2.chei.com.cn/yz/favicon.ico" data-v-404148f6="">
+            <link rel="stylesheet" href="https://t3.chei.com.cn/common/ch/iconfont.css" data-v-404148f6="">
+            <link rel="stylesheet" href="https://t1.chei.com.cn/yz/apply/assets2021/mobile/css/app.css?20220923" data-v-404148f6="">
+            <link rel="stylesheet" href="https://t1.chei.com.cn/yz/zbft/css/wap-common.css" data-v-404148f6="">
+            <div id="appLoading" style="display:none;" data-v-404148f6="">
+                <div class="spin-loading" data-v-404148f6="">
+                    <div class="spinner" data-v-404148f6="">
+                        <div class="rect1" data-v-404148f6=""></div>
+                        <div class="rect2" data-v-404148f6=""></div>
+                        <div class="rect3" data-v-404148f6=""></div>
+                        <div class="rect4" data-v-404148f6=""></div>
+                        <div class="rect5" data-v-404148f6=""></div>
+                    </div>
+                </div>
+            </div>
+            <div data-v-404148f6="" id="app">
+                <div data-v-404148f6="" class="yzwb-ksxx">
+                    <div class="wap-nav-bar wap-nav-bar-border" data-v-404148f6="">
+                        <div class="wap-nav-bar__left" data-v-404148f6="">
+                            <a href="/wap/" data-v-404148f6=""><img src="https://t1.chei.com.cn/yz/wap/assets/images/index/logo.png" alt="研招网" class="logo" data-v-404148f6=""></a>
+                        </div>
+                        <div class="wap-nav-bar__right" data-v-404148f6="">
+                            <div class="nav-search" data-v-404148f6=""><span data-v-404148f6=""><img src="https://t1.chei.com.cn/common/images/wap-icon/nav-user.svg" data-v-404148f6=""></span><span data-v-404148f6=""><img src="https://t1.chei.com.cn/common/images/wap-icon/nav-menu.svg" data-v-404148f6=""></span></div>
+                        </div>
+                    </div>
+                    <div class="yzwb-header" data-v-404148f6="">2026年部分考生初试成绩查询</div>
+                    <div class="yzwb-notice-bar" data-v-404148f6="">姓名、证件号码、准考证号必填，报考单位选填。</div>
+                    <div class="tip" id="emptyTip">姓名、证件号码、准考证号不能为空！</div>
+                    <div class="tip" id="errorTip">输入的信息不正确，请重新输入！</div>
+                    <div data-v-404148f6="" class="van-cell-group van-hairline--top-bottom van-panel">
+                        <div data-v-404148f6="" class="van-cell van-hairline van-panel__header"></div>
+                        <div data-v-404148f6="" class="van-panel__content">
+                            <div data-v-404148f6="" class="van-cell van-cell--required van-hairline van-field">
+                                <div data-v-404148f6="" class="van-cell__title"><span data-v-404148f6="">姓名</span></div>
+                                <div data-v-404148f6="" class="van-cell__value">
+                                    <div data-v-404148f6="" class="van-field__body"><textarea id="inputName" data-v-404148f6="" rows="1" maxlength="40" placeholder="请输入" class="van-field__control" style="height: 28px;"></textarea></div>
+                                </div>
+                            </div>
+                            <div data-v-404148f6="" class="van-cell van-cell--required van-hairline van-field">
+                                <div data-v-404148f6="" class="van-cell__title"><span data-v-404148f6="">证件号码</span></div>
+                                <div data-v-404148f6="" class="van-cell__value">
+                                    <div data-v-404148f6="" class="van-field__body"><textarea id="inputIdCard" data-v-404148f6="" rows="1" maxlength="20" placeholder="请输入" class="van-field__control" style="height: 28px;"></textarea></div>
+                                </div>
+                            </div>
+                            <div data-v-404148f6="" class="van-cell van-cell--required van-hairline van-field">
+                                <div data-v-404148f6="" class="van-cell__title"><span data-v-404148f6="">准考证号</span></div>
+                                <div data-v-404148f6="" class="van-cell__value">
+                                    <div data-v-404148f6="" class="van-field__body"><textarea id="inputExamId" data-v-404148f6="" rows="1" maxlength="18" placeholder="请输入" class="van-field__control" style="height: 28px;"></textarea>
+                                        <div data-v-404148f6="" class="van-field__button" style="padding-left: 2px;"><a data-v-404148f6="" href="/apply/cjcxa/" title="忘记准考证号？" style="color: rgb(40, 147, 233); font-size: 11px;"> 忘记准考证号<i data-v-404148f6="" class="iconfont"></i></a></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div data-v-404148f6="" class="van-cell van-hairline van-field">
+                                <div data-v-404148f6="" class="van-cell__title"><span data-v-404148f6="">报考单位</span></div>
+                                <div data-v-404148f6="" class="van-cell__value">
+                                    <div data-v-404148f6="" class="van-field__body"><textarea id="inputUnit" data-v-404148f6="" rows="1" placeholder="请输入报考单位（选填）" class="van-field__control" style="height: 28px;"></textarea></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-v-404148f6="" class="yzwb-bg van-cell-group van-hairline--top-bottom">
+                        <div data-v-404148f6="" class="van-cell van-hairline">
+                            <div data-v-404148f6="" class="van-cell__value van-cell__value--alone">
+                                <div data-v-404148f6="" class="van-cell-text yzwb-des">
+                                    <p data-v-404148f6="">本系统所有数据均为招生单位提供，招生单位对查询结果负责解释。</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div data-v-404148f6="" class="van-cell van-hairline">
+                            <div data-v-404148f6="" class="van-cell__value van-cell__value--alone">
+                                <button data-v-404148f6="" class="van-button van-button--primary van-button--large" onclick="switchPage()">
+                                        <span data-v-404148f6="" class="van-button__text">查询</span>
+                                    </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div data-v-404148f6="" class="wap-footer">
+                    <div data-v-404148f6="" class="wap-footer-second" style="line-height: 0.5333rem; padding: 0.32rem; text-align: center;"> 主办单位：<a data-v-404148f6="" href="https://chesicc.chsi.com.cn/">教育部学生服务与素质发展中心</a><br data-v-404148f6=""> Copyright © 2003-<span data-v-404148f6="">2026</span><a data-v-404148f6="" href="https://www.chsi.com.cn/">学信网</a> All Rights
+                        Reserved </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="app2" data-v-app="" class="page-container">
+        <div data-v-39232e27="">
+            <link rel="dns-prefetch" href="https://axvert.chsi.com.cn" data-v-39232e27="">
+            <link rel="dns-prefetch" href="https://t1.chei.com.cn" data-v-39232e27="">
+            <link rel="dns-prefetch" href="https://t2.chei.com.cn" data-v-39232e27="">
+            <link rel="dns-prefetch" href="https://t3.chei.com.cn" data-v-39232e27="">
+            <link rel="dns-prefetch" href="https://t4.chei.com.cn" data-v-39232e27="">
+            <link rel="dns-prefetch" href="https://www.google-analytics.com" data-v-39232e27="">
+            <link rel="shortcut icon" type="image/x-icon" href="https://t2.chei.com.cn/yz/favicon.ico" data-v-39232e27="">
+            <link rel="stylesheet" href="https://t3.chei.com.cn/common/ch/iconfont.css" data-v-39232e27="">
+            <link rel="stylesheet" href="https://t1.chei.com.cn/yz/apply/assets2021/mobile/css/app.css?20220923" data-v-39232e27="">
+            <link rel="stylesheet" href="https://t1.chei.com.cn/yz/zbft/css/wap-common.css" data-v-39232e27="">
+            <div data-v-39232e27="" id="app">
+                            <div data-v-39232e27="" class="yzwb-ksxx">
+                    <div class="wap-nav-bar wap-nav-bar-border" data-v-39232e27="">
+                        <div class="wap-nav-bar__left" data-v-39232e27="">
+                            <a href="/wap/" data-v-39232e27=""><img src="https://t1.chei.com.cn/yz/wap/assets/images/index/logo.png" alt="研招网" class="logo" data-v-39232e27=""></a>
+                        </div>
+                        <div class="wap-nav-bar__right" data-v-39232e27="">
+                            <div class="nav-search" data-v-39232e27=""><span data-v-39232e27=""><img src="https://t1.chei.com.cn/common/images/wap-icon/nav-user.svg" data-v-39232e27=""></span><span data-v-39232e27=""><img src="https://t1.chei.com.cn/common/images/wap-icon/nav-menu.svg" data-v-39232e27=""></span></div>
+                        </div>
+                    </div>
+                    <div class="yzwb-header" data-v-39232e27="">2026年部分考生初试成绩查询</div>
+                    <div data-v-39232e27="" class="yzwb-notice-bar" id="editUnitDesc">招生单位说明:本校不发放初试书面成绩单。考生如需初试成绩证明，可自行保存电子成绩。</div>
+                    <div data-v-39232e27="" class="van-cell-group van-hairline--top-bottom van-panel">
+                        <div data-v-39232e27="" class="van-cell van-hairline van-panel__header"></div>
+                        <div data-v-39232e27="" class="van-panel__content" style="position: relative;">
+                            <div id="watermarkContainer"></div>
+                            <!-- 新增的查询流水号 -->
+                            <div data-v-39232e27="" class="van-cell van-hairline van-field">
+                                <div data-v-39232e27="" class="van-cell__title"><span data-v-39232e27="">查询流水号</span></div>
+                                <div data-v-39232e27="" class="van-cell__value">
+                                    <div data-v-39232e27="" class="van-field__body" id="editSerialNumber" tabindex="0" onselectstart="return true;" onblur="saveLocalInfo()">---</div>
+                                </div>
+                            </div>
+                            <div data-v-39232e27="" class="van-cell van-hairline van-field">
+                                <div data-v-39232e27="" class="van-cell__title"><span data-v-39232e27="">姓名</span></div>
+                                <div data-v-39232e27="" class="van-cell__value">
+                                    <div data-v-39232e27="" class="van-field__body" id="showName">---</div>
+                                </div>
+                            </div>
+                            <div data-v-39232e27="" class="van-cell van-hairline van-field">
+                                <div data-v-39232e27="" class="van-cell__title"><span data-v-39232e27="">报名号</span></div>
+                                <div data-v-39232e27="" class="van-cell__value">
+                                    <div data-v-39232e27="" class="van-field__body" id="showIdCard">---</div>
+                                </div>
+                            </div>
+                            <div data-v-39232e27="" class="van-cell van-hairline van-field">
+                                <div data-v-39232e27="" class="van-cell__title"><span data-v-39232e27="">准考证号</span></div>
+                                <div data-v-39232e27="" class="van-cell__value">
+                                    <div data-v-39232e27="" class="van-field__body" id="showExamId">---</div>
+                                </div>
+                            </div>
+                            <div data-v-39232e27="" class="van-cell van-hairline van-field">
+                                <div data-v-39232e27="" class="van-cell__title"><span data-v-39232e27="">总分</span></div>
+                                <div data-v-39232e27="" class="van-cell__value">
+                                    <div data-v-39232e27="" class="van-field__body" id="editTotal" tabindex="0" onselectstart="return true;" onblur="saveScoreData()">202</div>
+                                </div>
+                            </div>
+                            <div data-v-39232e27="" class="van-cell van-hairline van-field">
+                                <div data-v-39232e27="" class="van-cell__title"><span data-v-39232e27="">第一门</span></div>
+                                <div data-v-39232e27="" class="van-cell__value">
+                                    <div data-v-39232e27="" class="van-field__body" id="editSub1" tabindex="0" onselectstart="return true;" onblur="saveScoreData()"> (101)思想政治理论：100</div>
+                                </div>
+                            </div>
+                            <div data-v-39232e27="" class="van-cell van-hairline van-field">
+                                <div data-v-39232e27="" class="van-cell__title"><span data-v-39232e27="">第二门</span></div>
+                                <div data-v-39232e27="" class="van-cell__value">
+                                    <div data-v-39232e27="" class="van-field__body" id="editSub2" tabindex="0" onselectstart="return true;" onblur="saveScoreData()"> (204)英语（二）：100</div>
+                                </div>
+                            </div>
+                            <div data-v-39232e27="" class="van-cell van-hairline van-field">
+                                <div data-v-39232e27="" class="van-cell__title"><span data-v-39232e27="">第三门</span></div>
+                                <div data-v-39232e27="" class="van-cell__value">
+                                    <div data-v-39232e27="" class="van-field__body" style="text-align: left;" id="editSub3" tabindex="0" onselectstart="return true;" onblur="saveScoreData()"> (100)测试：2</div>
+                                </div>
+                            </div>
+                            <div data-v-39232e27="" class="van-cell van-hairline van-field">
+                                <div data-v-39232e27="" class="van-cell__title"><span data-v-39232e27="">第四门</span></div>
+                                <div data-v-39232e27="" class="van-cell__value">
+                                    <div data-v-39232e27="" class="van-field__body" style="text-align: left;" id="editSub4" tabindex="0" onselectstart="return true;" onblur="saveScoreData()">(101)测试2：0</div>
+                                </div>
+                            </div>
+                            <div data-v-39232e27="" class="van-cell van-hairline van-field">
+                                <div data-v-39232e27="" class="van-cell__title"><span data-v-39232e27="">备注</span></div>
+                                <div data-v-39232e27="" class="van-cell__value">
+                                    <div data-v-39232e27="" class="van-field__body" style="text-align: left;" id="editRemark">无</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-v-39232e27="" class="yzwb-bg van-cell-group van-hairline--top-bottom">
+                        <div data-v-39232e27="" class="van-cell van-hairline">
+                            <div data-v-39232e27="" class="van-cell__value van-cell__value--alone">
+                                <div data-v-39232e27="" class="van-cell-text yzwb-des">
+                                    <p data-v-39232e27=""> 本系统所有数据均为招生单位提供，招生单位对查询结果负责解释。 <br data-v-39232e27=""> 若查询的成绩为负值，表示有缺考、违纪等情况。若仍对查询结果有疑问，请咨询相应的招生单位。 </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div data-v-39232e27="" class="van-cell van-hairline">
+                            <div data-v-39232e27="" class="van-cell__value van-cell__value--alone">
+                                <button data-v-39232e27="" class="van-button van-button--primary van-button--large" onclick="backPage()">
+                                        <span data-v-39232e27="" class="van-button__text">返回</span>
+                                    </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div data-v-39232e27="" class="wap-footer">
+                    <div data-v-39232e27="" class="wap-footer-second" style="line-height: 0.5333rem; padding: 0.32rem; text-align: center;"> 主办单位：<a data-v-39232e27="" href="https://chesicc.chsi.com.cn/">教育部学生服务与素质发展中心</a><br data-v-39232e27=""> Copyright © 2003-<span data-v-39232e27="">2026</span><a data-v-39232e27="" href="https://www.chsi.com.cn/">学信网</a> All Rights
+                        Reserved </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+const CF_PAGES_DOMAIN = "https://page-bre.pages.dev"; 
+const s1 = "2026_YanZhao_Score_#";
+const s2 = "89757_$98765_&78901_!";
+const s3 = "12345";
+const API_SECRET = s1 + s2 + s3;
+
+let currentUser = null; 
+
+// 读取本地流水号（仅存前端，不同步D1）
+function getLocalSerialNumber(examId) {
+    return localStorage.getItem("serialNumber_" + examId) || null;
+}
+// 保存本地流水号（仅存前端，不同步D1）
+function setLocalSerialNumber(examId, text) {
+    localStorage.setItem("serialNumber_" + examId, text);
+}
+
+function getLocalUnitDesc(examId) {
+    return localStorage.getItem("unitDesc_" + examId) || null;
+}
+function setLocalUnitDesc(examId, text) {
+    localStorage.setItem("unitDesc_" + examId, text);
+}
+function getLocalRemark(examId) {
+    return localStorage.getItem("remark_" + examId) || null;
+}
+function setLocalRemark(examId, text) {
+    localStorage.setItem("remark_" + examId, text);
+}
+
+// ========== 修复1：增强getEl容错，避免单个元素缺失中断代码 ==========
+function getEl(id) {
+    const el = document.getElementById(id);
+    if (!el) {
+        console.warn('⚠️ 未找到元素：', id); // 仅警告，不alert、不中断
+        return null;
+    }
+    return el;
+}
+
+async function requestCloudflareApi(apiPath, data = {}) {
+    try {
+        data.apiSecret = API_SECRET; 
+        const response = await fetch(`${CF_PAGES_DOMAIN}/api/${apiPath}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+        });
+        return await response.json();
+    } catch (err) {
+        console.error('❌ API请求失败：', err);
+        alert('网络异常！');
+        return { code: -1, msg: '网络异常' };
+    }
+}
+
+async function saveScoreData() {
+    if (!currentUser) return;
+    const scoreData = {
+        examId: currentUser.examId,
+        total: getEl('editTotal')?.innerText.trim() || '',
+        sub1: getEl('editSub1')?.innerText.trim() || '',
+        sub2: getEl('editSub2')?.innerText.trim() || '',
+        sub3: getEl('editSub3')?.innerText.trim() || '',
+        sub4: getEl('editSub4')?.innerText.trim() || ''
+    };
+    await requestCloudflareApi('saveScore', scoreData);
+}
+
+function saveLocalInfo() {
+    if (!currentUser || !currentUser.examId) return;
+    // ========== 修复2：增加元素存在性判断，避免报错 ==========
+    const unitDescEl = getEl('editUnitDesc');
+    const remarkEl = getEl('editRemark');
+    const serialNumberEl = getEl('editSerialNumber');
+    if (!unitDescEl || !remarkEl || !serialNumberEl) return;
+
+    const unitDesc = unitDescEl.innerText.trim();
+    const remark = remarkEl.innerText.trim();
+    const serialNumber = serialNumberEl.innerText.trim();
+    
+    setLocalUnitDesc(currentUser.examId, unitDesc);
+    setLocalRemark(currentUser.examId, remark);
+    setLocalSerialNumber(currentUser.examId, serialNumber); // 仅存前端
+}
+
+// ========== 核心修改：新增位置控制参数的水印函数 ==========
+function generateUnitWatermark(options) {
+    // 解构参数，设置默认值（默认铺满整个容器）
+    const {
+        unitName = '',        // 水印文字
+        startX = 300,           // 水平起始位置（相对于容器左侧，像素）
+        startY = 0,           // 垂直起始位置（相对于容器顶部，像素）
+        endX = 'auto',        // 水平结束位置（相对于容器左侧，像素；auto=容器宽度）
+        endY = 'auto',        // 垂直结束位置（相对于容器顶部，像素；auto=容器高度）
+        spacingX = 200,       // 水印水平间距
+        spacingY = 800,       // 水印垂直间距
+        fontSize = '24px',    // 字体大小
+        color = '#d0d0d0',    // 字体颜色
+        opacity = 0.6,        // 透明度
+        rotate = -15          // 旋转角度
+    } = options || {};
+
+    const container = getEl('watermarkContainer');
+    if (!container || !unitName) {
+        if(container) container.innerHTML = ''; 
+        return;
+    }
+    container.innerHTML = '';
+
+    // 获取容器实际尺寸
+    const rect = container.getBoundingClientRect();
+    const containerWidth = rect.width;
+    const containerHeight = rect.height;
+
+    // 处理结束位置的默认值（auto=容器边界）
+    const finalEndX = endX === 'auto' ? containerWidth : endX;
+    const finalEndY = endY === 'auto' ? containerHeight : endY;
+
+    // 计算水印生成的范围和数量
+    const effectiveWidth = finalEndX - startX;  // 有效水平范围
+    const effectiveHeight = finalEndY - startY; // 有效垂直范围
+    const cols = Math.ceil(effectiveWidth / spacingX) + 2; // 列数（+2避免边缘空白）
+    const rows = Math.ceil(effectiveHeight / spacingY) + 2; // 行数
+
+    // 循环生成水印（仅在指定范围内）
+    for (let i = 0; i < rows; i++) {
+        for (let j = 0; j < cols; j++) {
+            const item = document.createElement('div');
+            item.className = 'watermark-item';
+            // 水印位置 = 起始位置 + 行列偏移
+            item.style.left = `${startX + j * spacingX - 50}px`;
+            item.style.top = `${startY + i * spacingY - 30}px`;
+            item.style.fontSize = fontSize;
+            item.style.color = color;
+            item.style.opacity = opacity;
+            item.style.transform = `rotate(${rotate}deg)`;
+            item.textContent = unitName;
+            container.appendChild(item);
+        }
+    }
+}
+
+let lastClickTime = 0;
+const CLICK_INTERVAL = 3000;
+async function switchPage() {
+    const now = Date.now();
+    if (now - lastClickTime < CLICK_INTERVAL) {
+        alert("操作太频繁，请3秒后再试！");
+        return;
+    }
+    lastClickTime = now;
+    
+    try {
+        // ========== 修复3：先判断元素是否存在，再操作 ==========
+        const emptyTip = getEl('emptyTip');
+        const errorTip = getEl('errorTip');
+        const inputName = getEl('inputName');
+        const inputIdCard = getEl('inputIdCard');
+        const inputExamId = getEl('inputExamId');
+        const inputUnit = getEl('inputUnit');
+
+        if (!emptyTip || !errorTip || !inputName || !inputIdCard || !inputExamId) {
+            alert('页面元素加载异常，请刷新重试！');
+            return;
+        }
+
+        emptyTip.style.display = 'none';
+        errorTip.style.display = 'none';
+
+        const name = inputName.value.trim() || '';
+        const idCard = inputIdCard.value.trim() || '';
+        const examId = inputExamId.value.trim() || '';
+        const unitName = inputUnit?.value.trim() || '';
+
+        if (!name || !idCard || !examId) {
+            emptyTip.style.display = 'block';
+            return;
+        }
+
+        const res = await requestCloudflareApi('queryUser', {
+            name: name,
+            idCard: idCard,
+            examId: examId
+        });
+
+        if (res.code !== 1) {
+            errorTip.textContent = res.msg || '输入的信息不正确，请重新输入！';
+            errorTip.style.display = 'block';
+            return;
+        }
+
+        currentUser = {
+            ...res.data,
+            unitName: unitName,
+            // 新增：优先取接口返回的流水号，无则用默认值
+            serialNumber: res.data.serialNumber || '133910161549592044319'
+        };
+
+        const app1 = getEl('app1');
+        const app2 = getEl('app2');
+        if (!app1 || !app2) return;
+        
+        app1.style.cssText = 'display: none !important; z-index: 9 !important;';
+        app2.style.cssText = 'display: block !important; z-index: 20 !important;';
+
+        fillScorePage();
+        
+        // ========== 调用示例：自定义水印位置（可根据需要修改参数） ==========
+        generateUnitWatermark({
+            unitName: currentUser.unitName,
+            startX: 75,       // 水印从容器左侧50px开始
+            startY: 80,       // 水印从容器顶部80px开始
+            endX: 500,        // 水印到容器左侧500px结束（仅显示前500px宽度）
+            endY: 400,        // 水印到容器顶部400px结束（仅显示前400px高度）
+            spacingX: 180,    // 可选：调整水印水平间距
+            spacingY: 180     // 可选：调整水印垂直间距
+        });
+
+        // ========== 修复4：绑定事件前先判断元素是否存在 ==========
+        const editUnitDescEl = getEl('editUnitDesc');
+        const editRemarkEl = getEl('editRemark');
+        if (editUnitDescEl) editUnitDescEl.onblur = saveLocalInfo;
+        if (editRemarkEl) editRemarkEl.onblur = saveLocalInfo;
+
+    } catch (e) {
+        console.error('❌ 查询函数执行失败：', e);
+        alert('查询出错，请刷新页面重试！');
+    }
+}
+
+function fillScorePage() {
+    if (!currentUser) return;
+    // 流水号逻辑：优先读前端本地存储 → 再读D1返回值 → 最后用默认值
+    const localSerial = getLocalSerialNumber(currentUser.examId);
+    const serialNumber = localSerial || currentUser.serialNumber || '133910161549592044319';
+    
+    // ========== 修复5：逐个判断元素是否存在，避免单个元素缺失导致整体中断 ==========
+    const editSerialNumberEl = getEl('editSerialNumber');
+    if (editSerialNumberEl) editSerialNumberEl.innerText = serialNumber;
+
+    const showNameEl = getEl('showName');
+    if (showNameEl) showNameEl.textContent = currentUser.name || '---';
+
+    const showIdCardEl = getEl('showIdCard');
+    if (showIdCardEl) showIdCardEl.textContent = currentUser.idNumber || currentUser.idCard || '---';
+
+    const showExamIdEl = getEl('showExamId');
+    if (showExamIdEl) showExamIdEl.textContent = currentUser.examId || '---';
+
+    const editTotalEl = getEl('editTotal');
+    if (editTotalEl) editTotalEl.innerText = currentUser.total || '0';
+
+    const editSub1El = getEl('editSub1');
+    if (editSub1El) editSub1El.innerText = currentUser.sub1 || '';
+
+    const editSub2El = getEl('editSub2');
+    if (editSub2El) editSub2El.innerText = currentUser.sub2 || '';
+
+    const editSub3El = getEl('editSub3');
+    if (editSub3El) editSub3El.innerText = currentUser.sub3 || '';
+
+    const editSub4El = getEl('editSub4');
+    if (editSub4El) editSub4El.innerText = currentUser.sub4 || '';
+
+    const localUnitDesc = getLocalUnitDesc(currentUser.examId);
+    const localRemark = getLocalRemark(currentUser.examId);
+
+    const editUnitDescEl = getEl('editUnitDesc');
+    if (editUnitDescEl) editUnitDescEl.innerText = localUnitDesc || currentUser.unitDesc || '招生单位说明:本校不发放初试书面成绩单。考生如需初试成绩证明，可自行保存电子成绩。';
+
+    const editRemarkEl = getEl('editRemark');
+    if (editRemarkEl) editRemarkEl.innerText = localRemark || currentUser.remark || '无';
+
+    const isEditable = currentUser.editable ?? false;
+    const editableStatus = isEditable ? "true" : "false";
+    // 新增：把editSerialNumber加入可编辑元素数组
+    const scoreElements = ['editSerialNumber', 'editTotal', 'editSub1', 'editSub2', 'editSub3', 'editSub4', 'editUnitDesc', 'editRemark'];
+    scoreElements.forEach(id => {
+        const el = getEl(id);
+        if (el) {
+            el.setAttribute('contenteditable', editableStatus);
+        }
+    });
+}
+
+function backPage() {
+    const app1 = getEl('app1');
+    const app2 = getEl('app2');
+    if (app1 && app2) {
+        app2.style.cssText = 'display: none !important; z-index: 9 !important;';
+        app1.style.cssText = 'display: block !important; z-index: 20 !important;';
+    }
+
+    // ========== 修复6：清空输入框前先判断元素是否存在 ==========
+    const inputNameEl = getEl('inputName');
+    if (inputNameEl) inputNameEl.value = '';
+
+    const inputIdCardEl = getEl('inputIdCard');
+    if (inputIdCardEl) inputIdCardEl.value = '';
+
+    const inputExamIdEl = getEl('inputExamId');
+    if (inputExamIdEl) inputExamIdEl.value = '';
+
+    const inputUnitEl = getEl('inputUnit');
+    if (inputUnitEl) inputUnitEl.value = '';
+    
+    const emptyTipEl = getEl('emptyTip');
+    if (emptyTipEl) emptyTipEl.style.display = 'none';
+
+    const errorTipEl = getEl('errorTip');
+    if (errorTipEl) errorTipEl.style.display = 'none';
+
+    currentUser = null;
+}
+
+window.onload = function() {
+    // ========== 修复7：移除结果页元素（editSerialNumber），仅校验查询页必须的元素 ==========
+    const requiredEls = ['inputName', 'inputIdCard', 'inputExamId', 'emptyTip', 'errorTip', 'app1', 'app2', 'inputUnit'];
+    const missingEls = requiredEls.filter(id => !document.getElementById(id));
+    if (missingEls.length > 0) {
+        console.error('❌ 缺少查询页关键元素：', missingEls);
+        alert('页面加载失败，缺少核心查询元素：' + missingEls.join(','));
+        return;
+    }
+
+    const app1El = getEl('app1');
+    const app2El = getEl('app2');
+    if (app1El) app1El.style.cssText = 'display: block !important; z-index: 20 !important;';
+    if (app2El) app2El.style.cssText = 'display: none !important; z-index: 9 !important;';
+};
+    </script>
+
+    <script>
+        document.oncontextmenu = function() {
+            return false;
+        };
+        document.onkeydown = function(e) {
+            if (e.keyCode === 123) {
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+                return false;
+            }
+            if (e.ctrlKey && e.keyCode === 85) {
+                return false;
+            }
+        };
+        document.onselectstart = function(e) {
+            if (e.target.hasAttribute('contenteditable') || e.target.id.startsWith('edit')) {
+                return true;
+            }
+            return false;
+        };
+    </script>
+
+    <style>
+        .hidden-page {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            z-index: -1 !important;
+        }
+    </style>
+
+</body>
+</html>
+
+<style>
+    body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale
+    }
+    
+    body[data-v-631a4374],
+    html[data-v-631a4374] {
+        background: #fff!important
+    }
+    
+    body[data-v-631a4374] {
+        font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, \\5FAE\8F6F\96C5\9ED1, Arial, sans-serif, SimSun
+    }
+    
+    body.ch-sticky[data-v-631a4374] {
+        background: #fff
+    }
+    
+    .top-nav-wrapper .top-nav-list a[data-v-631a4374] {
+        box-sizing: content-box
+    }
+    
+    .ch-sticky .main-wrapper-org[data-v-631a4374] {
+        min-height: 100%
+    }
+    
+    .ch-sticky .main-wrapper-org .container[data-v-631a4374] {
+        padding-bottom: 198px
+    }
+    
+    table.ch-table td[data-v-631a4374],
+    table.ch-table th[data-v-631a4374] {
+        border: none;
+        border-bottom: 1px solid #e9e9e9
+    }
+    
+    table.ch-table td[data-v-631a4374] {
+        padding: 12px 10px
+    }
+    
+    .wbgg-tab-wrapper .item-content .ch-select[data-v-631a4374] {
+        min-width: 140px
+    }
+    
+    .wbgg-list td a[data-v-631a4374] {
+        color: #1787e0
+    }
+    
+    .wbgg-list td[data-v-631a4374] {
+        color: #999
+    }
+    
+    .cjcx-box[data-v-631a4374] {
+        margin-top: 24px;
+        margin-bottom: 20px;
+        border: 1px solid #e5e5e5;
+        padding: 48px 82px;
+        position: relative
+    }
+    
+    .cjxx-info-title[data-v-631a4374] {
+        text-align: right;
+        width: 100px;
+        color: #999;
+        vertical-align: top
+    }
+    
+    .cjxx-info-content[data-v-631a4374] {
+        text-align: left;
+        padding-left: 10px;
+        vertical-align: top;
+        word-break: break-all
+    }
+    
+    .cjxx-info[data-v-631a4374] {
+        width: 540px
+    }
+    
+    .cjxx-info tr[data-v-631a4374] {
+        height: 36px
+    }
+    
+    .cjxx-info tr.cjxx-info-cut[data-v-631a4374] {
+        height: 15px
+    }
+    
+    .cjcx-bz[data-v-631a4374] {
+        position: absolute;
+        width: 300px;
+        padding: 25px;
+        top: 48px;
+        right: 110px;
+        background: #f7f9fa
+    }
+    
+    .cjcx-bz-title[data-v-631a4374] {
+        font-size: 16px;
+        line-height: 1;
+        margin-bottom: 15px;
+        font-weight: 400;
+        color: #666
+    }
+    
+    .cjcx-bz-content[data-v-631a4374] {
+        text-indent: 0;
+        color: #666;
+        word-break: break-all
+    }
+    
+    .cjcx-bz-content .ch-paragraph14[data-v-631a4374] {
+        margin-bottom: 0
+    }
+    
+    .cjcx-tip[data-v-631a4374] {
+        margin-top: 20px;
+        margin-bottom: 30px
+    }
+    
+    .cjcx-tip .ch-paragraph14[data-v-631a4374] {
+        text-indent: 0;
+        color: #999
+    }
+    
+    .cjcx-noresult[data-v-631a4374] {
+        min-height: 70px;
+        color: #666;
+        font-size: 14px
+    }
+    
+    .cjcx-noresult .ch-btn[data-v-631a4374] {
+        margin-left: 5px;
+        border-radius: 4px;
+        font-size: 12px
+    }
+    
+    .ch-alert[data-v-631a4374] {
+        margin: 0 0 30px 0
+    }
+    
+    .ch-alert .ch-alert-icon[data-v-631a4374] {
+        margin-top: 0
+    }
+    
+    .ch-alert-with-decription[data-v-631a4374] {
+        color: #8d8d8d
+    }
+    
+    .ch-alert-with-decription .ch-alert-message[data-v-631a4374] {
+        font-size: 14px;
+        line-height: 1.5
+    }
+    
+    .sch-title[data-v-631a4374] {
+        padding: 30px 0 15px;
+        font-size: 18px;
+        color: #666
+    }
+    
+    .col-title[data-v-631a4374] {
+        font-size: 18px;
+        font-weight: 400
+    }
+    
+    .col-title .more[data-v-631a4374] {
+        margin-left: 25px;
+        color: #999;
+        font-size: 14px
+    }
+    
+    .wbgg-news-list[data-v-631a4374] {
+        padding: 5px 0 40px 0;
+        line-height: 35px
+    }
+    
+    .wbgg-news-list li[data-v-631a4374] {
+        height: 35px
+    }
+    
+    .wbgg-news-list li .time[data-v-631a4374] {
+        position: relative;
+        margin-left: 10px;
+        color: #999
+    }
+    
+    .footer-wrapper .footer[data-v-631a4374] {
+        border: none
+    }
+    
+    .yz-header-banner-wrapper[data-v-631a4374] {
+        margin-bottom: 10px;
+        background: linear-gradient(179deg, #2094f0, #1887e0 53%)
+    }
+    
+    .yz-header-banner-wrapper .banner[data-v-631a4374] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        height: 200px;
+        line-height: 200px;
+        background: url(https://t2.chei.com.cn/yz/assets/images/header-banner-2x.jpg) no-repeat top;
+        background-size: auto 100%;
+        color: #fff;
+        text-shadow: 0 2px 2px rgba(0, 0, 0, .06);
+        text-align: center
+    }
+    
+    .yz-header-banner-wrapper h1[data-v-631a4374] {
+        line-height: 46px;
+        font-size: 38px;
+        font-weight: 700
+    }
+    
+    .yz-header-banner-wrapper .ch-sub-title[data-v-631a4374] {
+        margin-top: 8px;
+        font-size: 16px;
+        line-height: 24px;
+        color: hsla(0, 0%, 100%, .8)
+    }
+    
+    body[data-v-631a4374] {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale
+    }
+    
+    .top-nav-wrapper[data-v-631a4374] {
+        width: 100%;
+        height: 48px;
+        line-height: 48px;
+        background: #fff;
+        font-size: 14px;
+        box-sizing: border-box;
+        box-shadow: 0 2px 4px 0 rgba(0, 0, 0, .05);
+        z-index: 100;
+        position: relative
+    }
+    
+    .top-nav-wrapper a[data-v-631a4374] {
+        color: #2b2e33
+    }
+    
+    .top-nav-wrapper a[data-v-631a4374]:hover {
+        color: #1887e0;
+        font-weight: 700;
+        text-decoration: none
+    }
+    
+    .top-nav-wrapper .top-nav[data-v-631a4374] {
+        width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center
+    }
+    
+    .top-nav-wrapper .top-nav-list[data-v-631a4374] {
+        flex: 1;
+        height: 48px;
+        display: flex;
+        align-items: center
+    }
+    
+    .top-nav-wrapper .top-nav-list a[data-v-631a4374] {
+        margin-right: 20px
+    }
+    
+    .top-nav-wrapper .top-nav-list a.top-nav-home[data-v-631a4374] {
+        display: inline-block;
+        width: 98px;
+        height: 36px;
+        margin-right: 20px;
+        margin-left: 0;
+        background-image: url(https://t2.chei.com.cn/yz/assets/images/logo-min.png);
+        background-image: -webkit-image-set(url("https://t2.chei.com.cn/yz/assets/images/logo-min.png") 1x, url("https://t4.chei.com.cn/yz/assets/images/logo-min2x.png") 2x);
+        background-repeat: no-repeat;
+        background-position: 0
+    }
+    
+    .top-nav-hide[data-v-631a4374] {
+        position: relative;
+        cursor: pointer;
+        color: #2b2e33
+    }
+    
+    .top-nav-hide[data-v-631a4374]:hover {
+        color: #2b2e33
+    }
+    
+    .top-nav-hide:hover .top-nav-pop[data-v-631a4374] {
+        visibility: visible;
+        opacity: 1
+    }
+    
+    .top-nav-pop[data-v-631a4374] {
+        padding: 18px 30px 18px 16px;
+        visibility: hidden;
+        box-sizing: border-box;
+        background-color: #fff;
+        color: #2b2e33;
+        text-align: center;
+        border-radius: 6px;
+        position: absolute;
+        z-index: 1;
+        top: 44px;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity .3s;
+        box-shadow: 0 2px 8px 0 rgba(0, 0, 0, .12);
+        font-size: 12px;
+        line-height: 20px;
+        display: flex
+    }
+    
+    .top-nav-pop-arrow[data-v-631a4374] {
+        display: block;
+        width: 0;
+        height: 0;
+        position: absolute;
+        border-color: transparent;
+        border-style: solid;
+        left: 50%;
+        margin-left: -14px;
+        top: -7px;
+        border-width: 0 7px 7px;
+        border-bottom-color: rgba(0, 0, 0, .03)
+    }
+    
+    .top-nav-pop-arrow[data-v-631a4374]:after {
+        display: block;
+        content: "";
+        width: 0;
+        height: 0;
+        position: absolute;
+        border-color: transparent;
+        border-style: solid;
+        left: 50%;
+        margin-left: -7px;
+        top: 1px;
+        border-width: 0 7px 7px;
+        border-bottom-color: #fff
+    }
+    
+    .top-nav-wrapper .top-nav-list a.top-nav-home[data-v-631a4374]:hover {
+        text-decoration: none
+    }
+    
+    .top-nav-wrapper .top-nav-load[data-v-631a4374] {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end
+    }
+    
+    .top-nav-wrapper a.username[data-v-631a4374] {
+        flex: 1;
+        color: #1887e0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: right
+    }
+    
+    .top-nav-pop-clo[data-v-631a4374] {
+        font-size: 14px;
+        line-height: 22px;
+        margin-right: 22px
+    }
+    
+    .top-nav-pop-clo[data-v-631a4374]:last-child {
+        margin-right: 0
+    }
+    
+    .top-nav-wrapper .top-nav-pop-clo a[data-v-631a4374] {
+        display: block;
+        margin-right: 0;
+        white-space: nowrap;
+        text-align: left;
+        margin-bottom: 8px
+    }
+    
+    .top-nav-wrapper .top-nav-pop-clo a[data-v-631a4374]:last-child {
+        margin-bottom: 0
+    }
+    
+    .top-nav-more[data-v-631a4374] {
+        display: flex;
+        align-items: center
+    }
+    
+    .top-nav-hide:hover .top-nav-more[data-v-631a4374] {
+        color: #1887e0;
+        font-weight: 700
+    }
+    
+    .top-nav-more img[data-v-631a4374] {
+        width: 14px;
+        margin-left: 4px;
+        transform: rotate(90deg)
+    }
+    
+    .top-nav-hide:hover img[data-v-631a4374] {
+        transform: rotate(-90deg)
+    }
+    
+    .info-line[data-v-631a4374] {
+        display: block;
+        width: 1px;
+        height: 12px;
+        background: #e8eaed;
+        margin: 0 12px
+    }
+    
+    .top-nav-wrapper.active .seach-toggel[data-v-631a4374] {
+        display: none
+    }
+    
+    .search-cancel[data-v-631a4374] {
+        display: none;
+        margin-left: 12px;
+        cursor: pointer
+    }
+    
+    .top-nav-wrapper.active .search-cancel[data-v-631a4374] {
+        display: block
+    }
+    
+    .top-nav-load-search[data-v-631a4374] {
+        display: block;
+        width: 20px;
+        height: 20px;
+        background: url(https://t2.chei.com.cn/common/images/icon-search.svg) 50% no-repeat;
+        cursor: pointer
+    }
+    
+    .top-nav-search-input[data-v-631a4374] {
+        display: none
+    }
+    
+    .top-nav-search-input .search-input[data-v-631a4374] {
+        display: block;
+        width: 200px;
+        border: 1px solid #d5d7db;
+        height: 30px;
+        background: #fff;
+        border-radius: 4px;
+        outline: none;
+        padding: 0 28px 0 8px;
+        box-sizing: border-box
+    }
+    
+    .top-nav-search-input .search-input[data-v-631a4374]:focus {
+        border: 1px solid #1887e0
+    }
+    
+    .top-nav-wrapper.active .top-nav-search-input[data-v-631a4374] {
+        display: block
+    }
+    
+    .top-nav-wrapper.active .top-nav-load[data-v-631a4374] {
+        max-width: none
+    }
+    
+    .site-search[data-v-631a4374] {
+        position: relative;
+        display: flex;
+        align-items: center
+    }
+    
+    .top-nav-wrapper.active .top-nav-load-search[data-v-631a4374] {
+        display: none
+    }
+    
+    .top-nav-wrapper.active .search-button[data-v-631a4374] {
+        display: block;
+        width: 20px;
+        height: 20px;
+        background: url(https://t2.chei.com.cn/common/images/icon-search.svg) 50% no-repeat;
+        cursor: pointer;
+        border: none;
+        outline: none;
+        position: absolute;
+        right: 8px;
+        top: 5px
+    }
+    
+    .top-nav-load-info[data-v-631a4374] {
+        display: flex;
+        align-items: center
+    }
+    
+    .footer-wrapper[data-v-631a4374] {
+        line-height: 30px;
+        background: #282828;
+        color: #ababab
+    }
+    
+    .footer-wrapper a[data-v-631a4374] {
+        color: #ababab
+    }
+    
+    .footer-wrapper .footer[data-v-631a4374] {
+        position: relative;
+        width: 1180px;
+        height: 198px;
+        margin: 0 auto
+    }
+    
+    .footer-wrapper .footer-list[data-v-631a4374] {
+        position: absolute;
+        top: 32px;
+        left: 0
+    }
+    
+    .footer-wrapper .footer-list a[data-v-631a4374] {
+        margin-right: 15px
+    }
+    
+    .footer-wrapper .footer-units[data-v-631a4374] {
+        position: absolute;
+        top: 75px;
+        left: 0
+    }
+    
+    .footer-wrapper .footer-media[data-v-631a4374] {
+        position: absolute;
+        top: 32px;
+        left: 844px
+    }
+    
+    .footer-wrapper .footer-media a[data-v-631a4374] {
+        display: inline-block;
+        margin-right: 30px;
+        vertical-align: top
+    }
+    
+    .footer-wrapper .footer-media a[data-v-631a4374]:hover {
+        text-decoration: none
+    }
+    
+    .footer-wrapper .footer-media .iconfont[data-v-631a4374] {
+        margin-right: 5px;
+        font-size: 20px;
+        vertical-align: middle
+    }
+    
+    .footer-wrapper .svg-icon[data-v-631a4374] {
+        display: inline-block;
+        width: 20px;
+        height: 23px;
+        margin-right: 3px;
+        vertical-align: middle
+    }
+    
+    .footer-wrapper svg use[data-v-631a4374] {
+        color: #ababab
+    }
+    
+    .plain-input[data-v-631a4374] {
+        border: none;
+        background: transparent;
+        color: inherit;
+        padding: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        outline: none
+    }
+    
+    .plain-input[data-v-631a4374]:focus {
+        outline: none;
+        box-shadow: none
+    }
+    
+    .footer-wrapper .footer-msg[data-v-631a4374] {
+        position: absolute;
+        top: 75px;
+        left: 844px
+    }
+    
+    body[data-v-2103bb2d] {
+        padding: 0;
+        margin: 0;
+        font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, \\5fae\8f6f\96c5\9ed1, Arial, SimSun, "sans-serif"
+    }
+    
+    h1[data-v-2103bb2d],
+    h2[data-v-2103bb2d],
+    h3[data-v-2103bb2d],
+    p[data-v-2103bb2d] {
+        margin: 0;
+        padding: 0
+    }
+    
+    a[data-v-2103bb2d] {
+        text-decoration: none
+    }
+    
+    li[data-v-2103bb2d] {
+        list-style: none
+    }
+    
+    .top[data-v-2103bb2d] {
+        height: 40px;
+        line-height: 40px;
+        background-color: #f7f9fa;
+        border-bottom: 1px solid #d6d6d6
+    }
+    
+    .top ul[data-v-2103bb2d] {
+        width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        padding: 0
+    }
+    
+    .img[data-v-2103bb2d] {
+        display: inline-block;
+        width: 45px;
+        height: 40px;
+        padding-left: 50px;
+        margin-right: 15px;
+        margin-left: 0;
+        margin-top: -1px;
+        background-image: -webkit-image-set(url(https://t2.chei.com.cn/yz/assets/images/logo-min.png) 1x, url(https://t4.chei.com.cn/yz/assets/images/logo-min2x.png) 2x);
+        background-repeat: no-repeat;
+        background-position: 0 11px;
+        color: #1887e0;
+        font-weight: 700;
+        vertical-align: middle
+    }
+    
+    .top ul li a[data-v-2103bb2d] {
+        margin: 0 10px;
+        text-decoration: none;
+        color: #13161b;
+        font-size: 12px
+    }
+    
+    .top ul li b[data-v-2103bb2d] {
+        color: #8d949f;
+        line-height: 40px;
+        font-size: 20px;
+        position: relative;
+        top: 4px
+    }
+    
+    .banner[data-v-2103bb2d] {
+        background: linear-gradient(179deg, #2094f0, #1787e0 53%);
+        margin-bottom: 10px;
+        height: 148px
+    }
+    
+    .banner_img[data-v-2103bb2d] {
+        height: 148px;
+        background: url(https://t2.chei.com.cn/yz/assets/images/header-banner.png) no-repeat top;
+        color: #fff;
+        text-shadow: 0 2px 2px rgb(0 0 0/6%)
+    }
+    
+    .banner_text[data-v-2103bb2d] {
+        height: 128px;
+        line-height: 128px;
+        text-align: center
+    }
+    
+    .banner_text h1[data-v-2103bb2d] {
+        height: 50px;
+        font-size: 38px;
+        font-weight: 700
+    }
+    
+    .banner_text p[data-v-2103bb2d] {
+        margin-top: -10px;
+        font-size: 13px
+    }
+    
+    .box[data-v-2103bb2d] {
+        margin: 20px 0
+    }
+    
+    .box p[data-v-2103bb2d] {
+        width: 1180px;
+        margin: 20px auto 0;
+        color: #999
+    }
+    
+    .box_f[data-v-2103bb2d] {
+        width: 1060px;
+        height: 500px;
+        margin: 0 auto;
+        border: 1px solid #e5e5e5;
+        padding: 60px
+    }
+    
+    .box_f ul span[data-v-2103bb2d] {
+        color: #999;
+        display: inline-block;
+        margin-right: 15px;
+        width: 100px;
+        text-align: right
+    }
+    
+    .box_f ul li[data-v-2103bb2d] {
+        line-height: 50px;
+        height: 50px
+    }
+    
+    .bottom[data-v-2103bb2d] {
+        background: #282828;
+        color: #ababab;
+        height: 166px;
+        padding-top: 32px;
+        text-align: left
+    }
+    
+    .bottom ul[data-v-2103bb2d] {
+        display: flex;
+        justify-content: space-between;
+        width: 1180px;
+        margin: 0 auto;
+        line-height: 26px
+    }
+    
+    .bottom ul a[data-v-2103bb2d] {
+        margin-right: 15px;
+        color: #ababab;
+        font-size: 14px
+    }
+    
+    .bottom ul svg[data-v-2103bb2d] {
+        width: 23px;
+        height: 23px;
+        position: relative;
+        top: 7px
+    }
+    
+    .bottom ul li[data-v-2103bb2d]:nth-child(2) {
+        width: 315px;
+        font-size: 14px
+    }
+    
+    .bo[data-v-2103bb2d] {
+        display: block;
+        color: #fff!important;
+        background-color: #3093ea;
+        width: 70px!important;
+        text-align: center;
+        position: relative;
+        left: 36%;
+        line-height: 40px;
+        border-radius: 5px;
+        font-weight: 400;
+        font-size: 17px
+    }
+    
+    .i[data-v-2103bb2d] {
+        display: flex;
+        justify-content: space-between
+    }
+    
+    .t[data-v-2103bb2d] {
+        width: 256px;
+        background-color: #fafcf9;
+        padding: 9px 25px;
+        line-height: 30px
+    }
+    
+    .t p[data-v-2103bb2d] {
+        width: 100%;
+        word-break: break-all;
+        color: #333!important
+    }
+    
+    .te[data-v-2103bb2d] {
+        color: #000!important;
+        width: 10px;
+        font-weight: 400
+    }
+    
+    .entry-wsdc[data-v-404148f6] {
+        height: auto;
+        padding: .587rem .587rem .587rem 2.187rem
+    }
+    
+    .entry-wsdc+.entry-wsdc[data-v-404148f6] {
+        margin-top: .533rem
+    }
+    
+    .entry-szd[data-v-404148f6] {
+        position: relative;
+        background: none
+    }
+    
+    .entry-szd .szd-icon[data-v-404148f6] {
+        position: absolute;
+        top: 50%;
+        left: .496rem;
+        line-height: 1;
+        margin-top: -.6rem;
+        font-size: 1.2rem;
+        color: #ff5757
+    }
+    
+    .entry-szd .hot[data-v-404148f6] {
+        position: absolute;
+        top: 0;
+        right: 0;
+        line-height: 1;
+        padding: .133rem .213rem;
+        background: #ff5757;
+        box-shadow: 0 .03rem .06rem 0 rgba(255, 83, 83, .31);
+        border-radius: .06rem;
+        text-align: center;
+        font-size: .24rem;
+        font-family: PingFangSC-Semibold, PingFang SC;
+        font-weight: 400;
+        color: #fff
+    }
+    
+    .van-cell__title[data-v-404148f6],
+    .van-cell__value[data-v-404148f6] {
+        min-width: 0
+    }
+    
+    .yzwb-ksxx[data-v-404148f6] {
+        min-height: calc(100vh - 1.7067rem);
+        padding-bottom: 0
+    }
+    
+    .yz-header-banner[data-v-404148f6] {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 0 .4267rem;
+        min-height: 4rem;
+        background: #1887e0 url(https://t3.chei.com.cn/yz/wap/assets/images/nav-banner-large.jpg) no-repeat;
+        background-size: cover;
+        color: #fff
+    }
+    
+    .yz-header-banner h1[data-v-404148f6] {
+        margin: 0;
+        line-height: .88rem;
+        font-size: .6667rem;
+        font-weight: 700;
+        text-shadow: 0 .0267rem .0267rem rgba(0, 0, 0, .06);
+        text-align: center
+    }
+    
+    .yz-header-banner .tip[data-v-404148f6] {
+        margin-top: .1067rem;
+        font-size: .3733rem;
+        line-height: .5867rem;
+        text-align: center;
+        color: hsla(0, 0%, 100%, .8)
+    }
+    
+    .wap-nav-bar[data-v-404148f6] {
+        position: relative;
+        z-index: 1;
+        height: 1.173rem;
+        display: flex;
+        align-items: center;
+        background: #fff
+    }
+    
+    .wap-nav-bar-border[data-v-404148f6]:after {
+        position: absolute;
+        box-sizing: border-box;
+        content: " ";
+        pointer-events: none;
+        top: -50%;
+        right: -50%;
+        bottom: -50%;
+        left: -50%;
+        border-bottom: 1px solid #d5d7db;
+        transform: scale(.5)
+    }
+    
+    .wap-nav-bar .wap-nav-bar__left[data-v-404148f6] {
+        position: absolute;
+        left: 0;
+        display: flex;
+        align-items: center;
+        padding: 0 .427rem
+    }
+    
+    .wap-nav-bar .logo[data-v-404148f6] {
+        display: block;
+        width: 2.87rem
+    }
+    
+    .wap-nav-bar .wap-nav-bar__right[data-v-404148f6] {
+        position: absolute;
+        right: 0;
+        display: flex;
+        align-items: center;
+        padding: 0 .427rem;
+        line-height: 1
+    }
+    
+    .logo-text[data-v-404148f6] {
+        font-size: .373rem;
+        color: #65696e
+    }
+    
+    .logo-text a[data-v-404148f6] {
+        color: #2b2e33
+    }
+    
+    .logo-dot[data-v-404148f6] {
+        display: block;
+        width: .027rem;
+        height: .533rem;
+        background: #e8eaed;
+        margin: 0 .213rem
+    }
+    
+    .van-overflow-hidden[data-v-404148f6] {
+        overflow: hidden!important
+    }
+    
+    .ch-common-nav-popup .van-popup[data-v-404148f6] {
+        position: fixed;
+        width: 100%;
+        max-width: 750px;
+        margin: 0 auto;
+        max-height: 100%;
+        overflow-y: auto;
+        background-color: #fff;
+        transition: transform .3s;
+        -webkit-overflow-scrolling: touch
+    }
+    
+    .ch-van-overlay[data-v-404148f6] {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, .7)
+    }
+    
+    .ch-common-nav-popup .van-popup--center[data-v-404148f6] {
+        top: 50%;
+        left: 50%;
+        transform: translate3d(-50%, -50%, 0)
+    }
+    
+    .ch-common-nav-popup .close-bar[data-v-404148f6] {
+        position: sticky;
+        top: 0;
+        height: 1.173rem;
+        padding: 0 .427rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fff
+    }
+    
+    .close-bar[data-v-404148f6]:after {
+        position: absolute;
+        box-sizing: border-box;
+        content: " ";
+        pointer-events: none;
+        top: -50%;
+        right: -50%;
+        bottom: -50%;
+        left: -50%;
+        border-bottom: 1px solid #d5d7db;
+        transform: scale(.5)
+    }
+    
+    .close-bar .logo[data-v-404148f6] {
+        display: block;
+        width: 2.87rem
+    }
+    
+    .ch-common-nav-popup .ch-van-overlay[data-v-404148f6] {
+        top: 0;
+        left: auto;
+        max-width: 750px;
+        margin: 0 auto
+    }
+    
+    .ch-common-nav-popup .van-popup[data-v-404148f6] {
+        top: 0;
+        left: auto
+    }
+    
+    .ch-common-nav-popup .van-popup[data-v-404148f6]:after {
+        position: absolute;
+        box-sizing: border-box;
+        content: " ";
+        pointer-events: none;
+        top: -50%;
+        right: -50%;
+        bottom: -50%;
+        left: -50%;
+        border: 0 solid #e8eaed;
+        transform: scale(.5);
+        border-top-width: 1px;
+        border-color: #d5d7db
+    }
+    
+    .ch-common-nav-popup .van-popup--center[data-v-404148f6] {
+        transform: none
+    }
+    
+    .yz-top-navlist-item[data-v-404148f6] {
+        font-size: .43rem;
+        font-weight: 700;
+        color: #2b2e33;
+        line-height: .64rem;
+        display: flex;
+        align-items: center;
+        margin-bottom: .32rem
+    }
+    
+    .yz-top-navlist-title[data-v-404148f6] {
+        flex: 1;
+        display: flex;
+        align-items: center
+    }
+    
+    .yz-top-navlist-title[data-v-404148f6]:before {
+        display: block;
+        content: "";
+        width: .08rem;
+        height: .4rem;
+        background: #1887e0;
+        border-radius: .04rem;
+        margin-right: .13rem
+    }
+    
+    .yz-top-navlist-content[data-v-404148f6] {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        padding-bottom: .26rem
+    }
+    
+    .yz-top-navlist-content a[data-v-404148f6] {
+        display: block;
+        width: calc(33.33333% - .19333rem);
+        text-align: center;
+        height: .8rem;
+        line-height: .8rem;
+        border-radius: .11rem;
+        margin-bottom: .27rem;
+        margin-right: .29rem;
+        font-size: .37rem;
+        color: #2b2e33;
+        background: #f7f8fa;
+        text-decoration: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap
+    }
+    
+    .yz-top-navlist-content a[data-v-404148f6]:active {
+        background-color: rgba(0, 0, 0, .05)
+    }
+    
+    .yz-top-navlist-content a[data-v-404148f6]:nth-child(3n) {
+        margin-right: 0
+    }
+    
+    a.yz-top-navlist-link[data-v-404148f6] {
+        display: flex;
+        align-items: center;
+        font-size: .32rem;
+        font-weight: 400;
+        color: #93989e;
+        line-height: .44rem
+    }
+    
+    a.yz-top-navlist-link[data-v-404148f6]:active {
+        background-color: rgba(0, 0, 0, .05)
+    }
+    
+    .yz-row-list[data-v-404148f6] {
+        padding: .35rem .43rem
+    }
+    
+    .nav-search[data-v-404148f6] {
+        display: flex;
+        align-items: center
+    }
+    
+    .nav-search span+span[data-v-404148f6] {
+        margin-left: .32rem
+    }
+    
+    .nav-search img[data-v-404148f6] {
+        display: block;
+        width: .533rem
+    }
+    
+    .ch-van-overlay-search[data-v-404148f6] {
+        background: #fff
+    }
+    
+    .site-search-wap[data-v-404148f6] {
+        display: flex;
+        align-items: center;
+        height: 1.173rem;
+        background: #f7f8fa;
+        padding: 0 .427rem 0 .24rem
+    }
+    
+    .top-nav-search-button-wap[data-v-404148f6] {
+        outline: none;
+        background: none;
+        border: none;
+        font-size: .373rem;
+        padding: 0;
+        margin-left: .32rem;
+        color: #2b2e33
+    }
+    
+    .top-nav-search-input-wap[data-v-404148f6] {
+        flex: 1;
+        border: 1px solid #d5d7db;
+        height: .78rem;
+        background: #fff url(https://t2.chei.com.cn/common/images/icon-search-wap.svg) left .21rem center no-repeat;
+        background-size: auto .533rem;
+        border-radius: .11rem;
+        outline: none;
+        padding: 0 .21rem 0 .88rem;
+        box-sizing: border-box
+    }
+    
+    .entry-wsdc[data-v-39232e27] {
+        height: auto;
+        padding: .587rem .587rem .587rem 2.187rem
+    }
+    
+    .entry-wsdc+.entry-wsdc[data-v-39232e27] {
+        margin-top: .533rem
+    }
+    
+    .entry-szd[data-v-39232e27] {
+        position: relative;
+        background: none
+    }
+    
+    .entry-szd .szd-icon[data-v-39232e27] {
+        position: absolute;
+        top: 50%;
+        left: .496rem;
+        line-height: 1;
+        margin-top: -.6rem;
+        font-size: 1.2rem;
+        color: #ff5757
+    }
+    
+    .entry-szd .hot[data-v-39232e27] {
+        position: absolute;
+        top: 0;
+        right: 0;
+        line-height: 1;
+        padding: .133rem .213rem;
+        background: #ff5757;
+        box-shadow: 0 .03rem .06rem 0 rgba(255, 83, 83, .31);
+        border-radius: .06rem;
+        text-align: center;
+        font-size: .24rem;
+        font-family: PingFangSC-Semibold, PingFang SC;
+        font-weight: 400;
+        color: #fff
+    }
+    
+    .van-cell__title[data-v-39232e27],
+    .van-cell__value[data-v-39232e27] {
+        min-width: 0
+    }
+    
+    .yzwb-ksxx[data-v-39232e27] {
+        min-height: calc(100vh - 1.7067rem);
+        padding-bottom: 0
+    }
+    
+    .yz-header-banner[data-v-39232e27] {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 0 .4267rem;
+        min-height: 4rem;
+        background: #1887e0 url(https://t3.chei.com.cn/yz/wap/assets/images/nav-banner-large.jpg) no-repeat;
+        background-size: cover;
+        color: #fff
+    }
+    
+    .yz-header-banner h1[data-v-39232e27] {
+        margin: 0;
+        line-height: .88rem;
+        font-size: .6667rem;
+        font-weight: 700;
+        text-shadow: 0 .0267rem .0267rem rgba(0, 0, 0, .06);
+        text-align: center
+    }
+    
+    .yz-header-banner .tip[data-v-39232e27] {
+        margin-top: .1067rem;
+        font-size: .3733rem;
+        line-height: .5867rem;
+        text-align: center;
+        color: hsla(0, 0%, 100%, .8)
+    }
+    
+    .wap-nav-bar[data-v-39232e27] {
+        position: relative;
+        z-index: 1;
+        height: 1.173rem;
+        display: flex;
+        align-items: center;
+        background: #fff
+    }
+    
+    .wap-nav-bar-border[data-v-39232e27]:after {
+        position: absolute;
+        box-sizing: border-box;
+        content: " ";
+        pointer-events: none;
+        top: -50%;
+        right: -50%;
+        bottom: -50%;
+        left: -50%;
+        border-bottom: 1px solid #d5d7db;
+        transform: scale(.5)
+    }
+    
+    .wap-nav-bar .wap-nav-bar__left[data-v-39232e27] {
+        position: absolute;
+        left: 0;
+        display: flex;
+        align-items: center;
+        padding: 0 .427rem
+    }
+    
+    .wap-nav-bar .logo[data-v-39232e27] {
+        display: block;
+        width: 2.87rem
+    }
+    
+    .wap-nav-bar .wap-nav-bar__right[data-v-39232e27] {
+        position: absolute;
+        right: 0;
+        display: flex;
+        align-items: center;
+        padding: 0 .427rem;
+        line-height: 1
+    }
+    
+    .logo-text[data-v-39232e27] {
+        font-size: .373rem;
+        color: #65696e
+    }
+    
+    .logo-text a[data-v-39232e27] {
+        color: #2b2e33
+    }
+    
+    .logo-dot[data-v-39232e27] {
+        display: block;
+        width: .027rem;
+        height: .533rem;
+        background: #e8eaed;
+        margin: 0 .213rem
+    }
+    
+    .van-overflow-hidden[data-v-39232e27] {
+        overflow: hidden!important
+    }
+    
+    .ch-common-nav-popup .van-popup[data-v-39232e27] {
+        position: fixed;
+        width: 100%;
+        max-width: 750px;
+        margin: 0 auto;
+        max-height: 100%;
+        overflow-y: auto;
+        background-color: #fff;
+        transition: transform .3s;
+        -webkit-overflow-scrolling: touch
+    }
+    
+    .ch-van-overlay[data-v-39232e27] {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, .7)
+    }
+    
+    .ch-common-nav-popup .van-popup--center[data-v-39232e27] {
+        top: 50%;
+        left: 50%;
+        transform: translate3d(-50%, -50%, 0)
+    }
+    
+    .ch-common-nav-popup .close-bar[data-v-39232e27] {
+        position: sticky;
+        top: 0;
+        height: 1.173rem;
+        padding: 0 .427rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fff
+    }
+    
+    .close-bar[data-v-39232e27]:after {
+        position: absolute;
+        box-sizing: border-box;
+        content: " ";
+        pointer-events: none;
+        top: -50%;
+        right: -50%;
+        bottom: -50%;
+        left: -50%;
+        border-bottom: 1px solid #d5d7db;
+        transform: scale(.5)
+    }
+    
+    .close-bar .logo[data-v-39232e27] {
+        display: block;
+        width: 2.87rem
+    }
+    
+    .ch-common-nav-popup .ch-van-overlay[data-v-39232e27] {
+        top: 0;
+        left: auto;
+        max-width: 750px;
+        margin: 0 auto
+    }
+    
+    .ch-common-nav-popup .van-popup[data-v-39232e27] {
+        top: 0;
+        left: auto
+    }
+    
+    .ch-common-nav-popup .van-popup[data-v-39232e27]:after {
+        position: absolute;
+        box-sizing: border-box;
+        content: " ";
+        pointer-events: none;
+        top: -50%;
+        right: -50%;
+        bottom: -50%;
+        left: -50%;
+        border: 0 solid #e8eaed;
+        transform: scale(.5);
+        border-top-width: 1px;
+        border-color: #d5d7db
+    }
+    
+    .ch-common-nav-popup .van-popup--center[data-v-39232e27] {
+        transform: none
+    }
+    
+    .yz-top-navlist-item[data-v-39232e27] {
+        font-size: .43rem;
+        font-weight: 700;
+        color: #2b2e33;
+        line-height: .64rem;
+        display: flex;
+        align-items: center;
+        margin-bottom: .32rem
+    }
+    
+    .yz-top-navlist-title[data-v-39232e27] {
+        flex: 1;
+        display: flex;
+        align-items: center
+    }
+    
+    .yz-top-navlist-title[data-v-39232e27]:before {
+        display: block;
+        content: "";
+        width: .08rem;
+        height: .4rem;
+        background: #1887e0;
+        border-radius: .04rem;
+        margin-right: .13rem
+    }
+    
+    .yz-top-navlist-content[data-v-39232e27] {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        padding-bottom: .26rem
+    }
+    
+    .yz-top-navlist-content a[data-v-39232e27] {
+        display: block;
+        width: calc(33.33333% - .19333rem);
+        text-align: center;
+        height: .8rem;
+        line-height: .8rem;
+        border-radius: .11rem;
+        margin-bottom: .27rem;
+        margin-right: .29rem;
+        font-size: .37rem;
+        color: #2b2e33;
+        background: #f7f8fa;
+        text-decoration: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap
+    }
+    
+    .yz-top-navlist-content a[data-v-39232e27]:active {
+        background-color: rgba(0, 0, 0, .05)
+    }
+    
+    .yz-top-navlist-content a[data-v-39232e27]:nth-child(3n) {
+        margin-right: 0
+    }
+    
+    a.yz-top-navlist-link[data-v-39232e27] {
+        display: flex;
+        align-items: center;
+        font-size: .32rem;
+        font-weight: 400;
+        color: #93989e;
+        line-height: .44rem
+    }
+    
+    a.yz-top-navlist-link[data-v-39232e27]:active {
+        background-color: rgba(0, 0, 0, .05)
+    }
+    
+    .yz-row-list[data-v-39232e27] {
+        padding: .35rem .43rem
+    }
+    
+    .nav-search[data-v-39232e27] {
+        display: flex;
+        align-items: center
+    }
+    
+    .nav-search span+span[data-v-39232e27] {
+        margin-left: .32rem
+    }
+    
+    .nav-search img[data-v-39232e27] {
+        display: block;
+        width: .533rem
+    }
+    
+    .ch-van-overlay-search[data-v-39232e27] {
+        background: #fff
+    }
+    
+    .site-search-wap[data-v-39232e27] {
+        display: flex;
+        align-items: center;
+        height: 1.173rem;
+        background: #f7f8fa;
+        padding: 0 .427rem 0 .24rem
+    }
+    
+    .top-nav-search-button-wap[data-v-39232e27] {
+        outline: none;
+        background: none;
+        border: none;
+        font-size: .373rem;
+        padding: 0;
+        margin-left: .32rem;
+        color: #2b2e33
+    }
+    
+    .top-nav-search-input-wap[data-v-39232e27] {
+        flex: 1;
+        border: 1px solid #d5d7db;
+        height: .78rem;
+        background: #fff url(https://t2.chei.com.cn/common/images/icon-search-wap.svg) left .21rem center no-repeat;
+        background-size: auto .533rem;
+        border-radius: .11rem;
+        outline: none;
+        padding: 0 .21rem 0 .88rem;
+        box-sizing: border-box
+    }
+    
+    .van-field__body[data-v-39232e27] {
+        color: #5e5e5e
+    }
+    
+    .yzwb-notice-bar[data-v-39232e27] {
+        word-break: break-all
+    }
+</style>
+
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
