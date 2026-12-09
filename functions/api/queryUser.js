@@ -18,13 +18,13 @@ export async function onRequestPost(context) {
     return Response.json({ code: -1, msg: "服务临时异常，请稍后再试" });
   }
   if (requestCount >= DAILY_QUERY_LIMIT) {
-    return Response.json({ 
-      code: -1, 
-      msg: `今日查询次数已达上限（${DAILY_QUERY_LIMIT} 次），请明日再试` 
+    return Response.json({
+      code: -1,
+      msg: `今日查询次数已达上限（${DAILY_QUERY_LIMIT} 次），请明日再试`
     });
   }
 
-  // ========== 业务逻辑（仅新增流水号返回） ==========
+  // ========== 业务逻辑 ==========
   try {
     const body = await context.request.json();
     const { apiSecret, name, idCard, examId } = body;
@@ -51,7 +51,7 @@ export async function onRequestPost(context) {
       expirationTtl: 86400
     });
 
-    // 返回用户数据（仅新增 serialNumber 字段读取）
+    // 返回用户数据
     const u = results[0];
     return Response.json({
       code: 1,
@@ -68,7 +68,6 @@ export async function onRequestPost(context) {
         editable: u.editable === 1,
         unitDesc: u.unitDesc,
         remark: u.remark,
-        // 👇 仅新增：读取D1中的流水号，无则设默认值
         serialNumber: u.serialNumber || "133910161549592044319"
       }
     });
@@ -76,3 +75,16 @@ export async function onRequestPost(context) {
     return Response.json({ code: -1, msg: "错误：" + e.message });
   }
 }
+
+// 新增：处理跨域 OPTIONS 预检
+export const onRequestOptions = async () => {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "86400"
+    }
+  });
+};
