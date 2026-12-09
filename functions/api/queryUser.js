@@ -1,10 +1,22 @@
+// 统一封装带 CORS 的返回
+function corsJson(data, status = 200) {
+  return Response.json(data, {
+    status,
+    headers: {
+      "Access-Control-Allow-Origin": "https://yzchsi.cc.cd",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    }
+  });
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  // ========== IP 限流防护（保留原有逻辑） ==========
+  // ========== IP 限流防护 ==========
   const clientIP = request.headers.get('CF-Connecting-IP');
   if (!clientIP) {
-    return Response.json({ code: -1, msg: "无法验证访问来源" });
+    return corsJson({ code: -1, msg: "无法验证访问来源" });
   }
   const today = new Date().toISOString().split('T')[0];
   const limitKey = `query_user_limit_${clientIP}_${today}`;
@@ -15,10 +27,10 @@ export async function onRequestPost(context) {
     requestCount = storedCount ? parseInt(storedCount) : 0;
   } catch (e) {
     console.error('KV 读取失败：', e);
-    return Response.json({ code: -1, msg: "服务临时异常，请稍后再试" });
+    return corsJson({ code: -1, msg: "服务临时异常，请稍后再试" });
   }
   if (requestCount >= DAILY_QUERY_LIMIT) {
-    return Response.json({
+    return corsJson({
       code: -1,
       msg: `今日查询次数已达上限（${DAILY_QUERY_LIMIT} 次），请明日再试`
     });
@@ -30,30 +42,27 @@ export async function onRequestPost(context) {
     const { apiSecret, name, idCard, examId } = body;
 
     if (apiSecret !== context.env.API_SECRET) {
-      return Response.json({ code: -1, msg: "非法访问" });
+      return corsJson({ code: -1, msg: "非法访问" });
     }
     if (!name || !idCard || !examId) {
-      return Response.json({ code: -1, msg: "信息不能为空" });
+      return corsJson({ code: -1, msg: "信息不能为空" });
     }
 
-    // 查询数据库
     const db = context.env.DB;
     const { results } = await db.prepare(`
       SELECT * FROM users WHERE name = ? AND idCard = ? AND examId = ?
     `).bind(name, idCard, examId).all();
 
     if (results.length === 0) {
-      return Response.json({ code: 0, msg: "用户不存在" });
+      return corsJson({ code: 0, msg: "用户不存在" });
     }
 
-    // 更新限流计数
     await env.KV_NAMESPACE.put(limitKey, (requestCount + 1).toString(), {
       expirationTtl: 86400
     });
 
-    // 返回用户数据
     const u = results[0];
-    return Response.json({
+    return corsJson({
       code: 1,
       data: {
         name: u.name,
@@ -72,16 +81,15 @@ export async function onRequestPost(context) {
       }
     });
   } catch (e) {
-    return Response.json({ code: -1, msg: "错误：" + e.message });
+    return corsJson({ code: -1, msg: "错误：" + e.message });
   }
 }
 
-// 新增：处理跨域 OPTIONS 预检
 export const onRequestOptions = async () => {
   return new Response(null, {
     status: 204,
     headers: {
-      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Origin": "https://yzchsi.cc.cd",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Access-Control-Max-Age": "86400"
