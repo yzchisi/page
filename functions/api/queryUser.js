@@ -3,7 +3,7 @@ function corsJson(data, status = 200) {
   return Response.json(data, {
     status,
     headers: {
-      "Access-Control-Allow-Origin": "https://yzchsi.cc.cd",
+      "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type"
     }
@@ -75,6 +75,7 @@ export async function onRequestPost(context) {
         sub3: u.sub3,
         sub4: u.sub4,
         editable: u.editable === 1,
+        unit: u.unit,
         unitDesc: u.unitDesc,
         remark: u.remark,
         serialNumber: u.serialNumber || "133910161549592044319"
@@ -89,7 +90,7 @@ export const onRequestOptions = async () => {
   return new Response(null, {
     status: 204,
     headers: {
-      "Access-Control-Allow-Origin": "https://yzchsi.cc.cd",
+      "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Access-Control-Max-Age": "86400"
